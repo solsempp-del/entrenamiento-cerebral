@@ -105,3 +105,22 @@ export async function saveResponseToDB(uid, weekIndex, dayIndex, exerciseIndex, 
 
   return updatedResponses;
 }
+
+
+const SHEETS_SYNC_URL = import.meta.env.VITE_SHEETS_SYNC_URL || "";
+
+export async function syncResponseToSheets(payload) {
+  if (!SHEETS_SYNC_URL) return { skipped: true };
+  try {
+    await fetch(SHEETS_SYNC_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return { sent: true };
+  } catch (error) {
+    console.warn("No se pudo sincronizar la respuesta con Google Sheets:", error);
+    return { sent: false, error };
+  }
+}
