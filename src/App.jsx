@@ -10,6 +10,7 @@ import {
   saveActiveWeekToDB,
   getResponsesFromDB,
   saveResponseToDB,
+  syncResponseToSheets,
   deleteMenteeFromDB,
   updateMenteeInDB
 } from "./firestoreHelpers";
@@ -3013,6 +3014,24 @@ const [createdInfo,setCreatedInfo] = useState(null);
   try {
     const updatedResponses = await saveResponseToDB(user.id, awi, di, ei, val);
     setResps(updatedResponses);
+    const exerciseKey = `${awi}-${di}-${ei}`;
+    void syncResponseToSheets({
+      key: exerciseKey,
+      uid: user.id,
+      menteeName: user.name,
+      weekIndex: awi,
+      weekLabel: week.label || `Semana ${awi + 1}`,
+      dayIndex: di,
+      dayLabel: `Día ${di + 1}`,
+      exerciseIndex: ei,
+      exerciseTitle: ex.title || ex.name || `Ejercicio ${ei + 1}`,
+      type: ex.type || "",
+      instructions: ex.instructions || "",
+      responseText: typeof val === "string" ? val : JSON.stringify(val),
+      score: val?.score ?? "",
+      checks: val?.checks ?? "",
+      respondedAt: val?.at || new Date().toISOString()
+    });
   } catch (error) {
     console.error("Error guardando respuesta en Firebase:", error);
 
