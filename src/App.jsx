@@ -381,15 +381,15 @@ const KARLA_SEMANA_2 = {
 // continuidad, regreso después de las pausas y percepción realista del tiempo.
 const KARLA_SEMANA_3 = {
   label: "Semana 3 · Activación y tiempo real",
-  welcome: "Karla, esta semana vamos a usar lo que ya descubriste que te ayuda: bloques de 25 minutos y descansos de 5 minutos. No vamos a añadir más presión ni a planificar cada detalle. Practicarás empezar a una hora, volver después de una pausa y observar cuánto tiempo te toman realmente las actividades.",
-  closing: "Terminaste la semana. No buscamos que hayas hecho todo perfecto. Buscamos datos: qué te ayudó a activarte, cuánto tardaste realmente y en qué momentos el descanso se convirtió en postergación.",
+  welcome: "Karla, esta semana vamos a practicar volver después de una pausa y medir cuánto tiempo te toma realmente tu día. Haz un ejercicio por día.",
+  closing: "Revisa qué te ayudó a empezar, qué te hizo demorarte y qué ajustarás en tu próximo plan.",
   days: [
     {
       day: "Día 1",
       exercises: [{
         type: "reto",
         title: "Cumplir una secuencia con tiempos cerrados",
-        instructions: "Elige una actividad académica y prepara esta secuencia:\n\n1. Preparar materiales: 5 minutos.\n2. Trabajar 25 minutos.\n3. Descansar 5 minutos, aunque no estés agotada.\n4. Trabajar otros 25 minutos.\n5. Descansar 5 minutos.\n6. Cerrar dejando anotado el siguiente paso.\n\nLa meta es empezar a la hora acordada, volver después del descanso y cerrar el bloque aunque todavía puedas continuar. No añadas más detalles al plan.",
+        instructions: "Elige una tarea y sigue esta secuencia:\n\n1. Materiales: 5 minutos.\n2. Trabajo: 25 minutos.\n3. Descanso: 5 minutos.\n4. Trabajo: 25 minutos.\n5. Descanso: 5 minutos.\n6. Anota el siguiente paso.\n\nUsa alarmas. Registra la hora planificada, la hora real de inicio y cuánto tardaste en volver.",
         items: ["Preparé los materiales en 5 minutos", "Volví después del descanso", "Dejé anotado el siguiente paso"],
         placeholder: "Hora planificada de inicio:\nHora real de inicio:\n¿Cuánto tardé en volver después del descanso?\n¿Qué me ayudó a continuar?"
       }]
@@ -399,7 +399,7 @@ const KARLA_SEMANA_3 = {
       exercises: [{
         type: "habito",
         title: "Descansar con límite y volver",
-        instructions: "Elige una pausa reparadora de 20 a 30 minutos: caminar, bailar, ducharte, escuchar música o descansar sin celular. Pon una alarma de inicio y otra de final.\n\nCuando termine la pausa, realiza una acción breve que hayas definido antes: abrir los materiales, ordenar el escritorio, preparar la mochila, responder un mensaje o estudiar 10 minutos.\n\nSi te sientes físicamente capaz, puedes añadir 10–20 minutos de movilidad o fuerza ligera.",
+        instructions: "Elige una pausa de 20 a 30 minutos: caminar, bailar, ducharte, escuchar música o descansar sin celular. Pon una alarma para terminar.\n\nAl terminar, haz una acción breve: abrir materiales, ordenar el escritorio, preparar la mochila o estudiar 10 minutos. Registra cuánto tardaste en volver.\n\nSi te sientes físicamente capaz, puedes hacer movilidad o fuerza ligera.",
         items: ["Puse alarma de inicio y final", "Volví a una actividad después de la pausa"],
         placeholder: "Pausa elegida:\nEnergía antes y después:\n¿Cuánto tardé en volver?\n¿La pausa me ayudó a recuperarme o me hizo postergar más?"
       }]
@@ -409,7 +409,7 @@ const KARLA_SEMANA_3 = {
       exercises: [{
         type: "reflexion",
         title: "Cronometrar un día realista",
-        instructions: "Planifica solo tres objetivos prioritarios: uno académico, uno personal o doméstico y uno de salud o recuperación. Después programa el resto del día: levantarte, baño, desayuno, arreglarte, clases o estudio, traslados, comidas, ejercicio, descansos, siesta y preparación para dormir.\n\nAntes de cada actividad escribe cuánto crees que tardará. Usa un cronómetro para medir el tiempo real. Pon alarmas para los bloques principales. Cuando suene una alarma, pasa a la siguiente actividad aunque la anterior no esté perfecta. Si una actividad tarda más, ajusta el siguiente bloque; no intentes sostener el plan original a cualquier costo.\n\nNo intentes acelerar ni entrar en hiperfoco. Solo observa.",
+        instructions: "Elige tres objetivos prioritarios: uno académico, uno personal y uno de salud o recuperación. Programa todo el día, incluyendo levantarte, comer, arreglarte, estudiar, trasladarte, descansar y dormir.\n\nAntes de cada actividad, calcula el tiempo. Luego cronometra cuánto tardas realmente. Usa alarmas para los bloques principales. Cuando suene una alarma, pasa a la siguiente actividad y ajusta el plan si te demoraste. Solo observa; no intentes hacerlo más rápido.",
         items: ["Elegí solo tres objetivos prioritarios", "Cronometré las actividades principales", "Ajusté el plan cuando una actividad tardó más"],
         placeholder: "Mis tres objetivos:\n1.\n2.\n3.\n\nActividad en la que más me equivoqué al estimar:\nTiempo estimado:\nTiempo real:\n¿Qué actividad se comió el tiempo?\n¿Qué cambiaría en mi próximo plan?"
       }]
