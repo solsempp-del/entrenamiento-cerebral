@@ -376,6 +376,62 @@ const KARLA_SEMANA_2 = {
   ]
 };
 
+
+// Semana 3 de Karla: usar el Pomodoro que ya le funciona para entrenar
+// continuidad, regreso después de las pausas y percepción realista del tiempo.
+const KARLA_SEMANA_3 = {
+  label: "Semana 3 · Activación y tiempo real",
+  welcome: "Karla, esta semana vamos a usar lo que ya descubriste que te ayuda: bloques de 25 minutos y descansos de 5 minutos. No vamos a añadir más presión ni a planificar cada detalle. Practicarás empezar a una hora, volver después de una pausa y observar cuánto tiempo te toman realmente las actividades.",
+  closing: "Terminaste la semana. No buscamos que hayas hecho todo perfecto. Buscamos datos: qué te ayudó a activarte, cuánto tardaste realmente y en qué momentos el descanso se convirtió en postergación.",
+  days: [
+    {
+      day: "Día 1",
+      exercises: [{
+        type: "reto",
+        title: "Cumplir una secuencia con tiempos cerrados",
+        instructions: "Elige una actividad académica y prepara esta secuencia:\n\n1. Preparar materiales: 5 minutos.\n2. Trabajar 25 minutos.\n3. Descansar 5 minutos, aunque no estés agotada.\n4. Trabajar otros 25 minutos.\n5. Descansar 5 minutos.\n6. Cerrar dejando anotado el siguiente paso.\n\nLa meta es empezar a la hora acordada, volver después del descanso y cerrar el bloque aunque todavía puedas continuar. No añadas más detalles al plan.",
+        items: ["Preparé los materiales en 5 minutos", "Volví después del descanso", "Dejé anotado el siguiente paso"],
+        placeholder: "Hora planificada de inicio:\nHora real de inicio:\n¿Cuánto tardé en volver después del descanso?\n¿Qué me ayudó a continuar?"
+      }]
+    },
+    {
+      day: "Día 2",
+      exercises: [{
+        type: "habito",
+        title: "Descansar con límite y volver",
+        instructions: "Elige una pausa reparadora de 20 a 30 minutos: caminar, bailar, ducharte, escuchar música o descansar sin celular. Pon una alarma de inicio y otra de final.\n\nCuando termine la pausa, realiza una acción breve que hayas definido antes: abrir los materiales, ordenar el escritorio, preparar la mochila, responder un mensaje o estudiar 10 minutos.\n\nSi te sientes físicamente capaz, puedes añadir 10–20 minutos de movilidad o fuerza ligera.",
+        items: ["Puse alarma de inicio y final", "Volví a una actividad después de la pausa"],
+        placeholder: "Pausa elegida:\nEnergía antes y después:\n¿Cuánto tardé en volver?\n¿La pausa me ayudó a recuperarme o me hizo postergar más?"
+      }]
+    },
+    {
+      day: "Día 3",
+      exercises: [{
+        type: "reflexion",
+        title: "Cronometrar un día realista",
+        instructions: "Planifica solo tres objetivos prioritarios: uno académico, uno personal o doméstico y uno de salud o recuperación. Después programa el resto del día: levantarte, baño, desayuno, arreglarte, clases o estudio, traslados, comidas, ejercicio, descansos, siesta y preparación para dormir.\n\nAntes de cada actividad escribe cuánto crees que tardará. Usa un cronómetro para medir el tiempo real. Pon alarmas para los bloques principales. Cuando suene una alarma, pasa a la siguiente actividad aunque la anterior no esté perfecta. Si una actividad tarda más, ajusta el siguiente bloque; no intentes sostener el plan original a cualquier costo.\n\nNo intentes acelerar ni entrar en hiperfoco. Solo observa.",
+        items: ["Elegí solo tres objetivos prioritarios", "Cronometré las actividades principales", "Ajusté el plan cuando una actividad tardó más"],
+        placeholder: "Mis tres objetivos:\n1.\n2.\n3.\n\nActividad en la que más me equivoqué al estimar:\nTiempo estimado:\nTiempo real:\n¿Qué actividad se comió el tiempo?\n¿Qué cambiaría en mi próximo plan?"
+      }]
+    }
+  ]
+};
+
+async function ensureKarlaWeek(mentee, currentWeeks) {
+  const name = (mentee?.name || "").toLowerCase();
+  const isKarla = name.includes("karla") || name.includes("karlita");
+  const hasWeek3 = currentWeeks.some(week => (week?.label || "").includes("Semana 3 · Activación y tiempo real"));
+  if (!isKarla || hasWeek3) {
+    return { weeks: currentWeeks, activeWeek: null };
+  }
+
+  const updatedWeeks = [...currentWeeks, KARLA_SEMANA_3];
+  const karlaWeekIndex = updatedWeeks.length - 1;
+  await saveWeeksToDB(mentee.id, updatedWeeks);
+  await saveActiveWeekToDB(mentee.id, karlaWeekIndex);
+  return { weeks: updatedWeeks, activeWeek: karlaWeekIndex };
+}
+
 async function ensureGracielaMindfulnessWeek(mentee, currentWeeks) {
   const isGraciela = (mentee?.email || "").toLowerCase() === GRACIELA_EMAIL;
   if (!isGraciela || currentWeeks.length !== 17) {
@@ -457,6 +513,10 @@ const TEMPLATES = {
   karlaSemana2: {
     name: "Karla · Semana 2 · Conocer mi tiempo real",
     ...KARLA_SEMANA_2
+  },
+  karlaSemana3: {
+    name: "Karla · Semana 3 · Activación y tiempo real",
+    ...KARLA_SEMANA_3
   },
   gracielaSemana16: {
     name: "Graciela · Semana 16 · Enfoque, examen y registro físico",
@@ -2660,7 +2720,9 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
     const mindfulnessSetup = await ensureGracielaMindfulnessWeek(m, w);
     w = mindfulnessSetup.weeks;
-    const dbActiveWeek = mindfulnessSetup.activeWeek ?? await getActiveWeekFromDB(m.id);
+    const karlaSetup = await ensureKarlaWeek(m, w);
+    w = karlaSetup.weeks;
+    const dbActiveWeek = karlaSetup.activeWeek ?? mindfulnessSetup.activeWeek ?? await getActiveWeekFromDB(m.id);
     const dbResponses = await getResponsesFromDB(m.id, dbActiveWeek);
 
     setWeeks(w);
