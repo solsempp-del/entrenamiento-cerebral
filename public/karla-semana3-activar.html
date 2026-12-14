@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Preparar Semana 3 · Karlita</title></head>
+<body><div id="root"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const NAVY="#0f243e", CORAL="#dd6d60", ADMIN="solsempp@gmail.com";
+const firebaseConfig={apiKey:"AIzaSyDyLvINfBA1oqedb_yHNxq4LR7WBmLVZNc",authDomain:"entrenamiento-cerebral.firebaseapp.com",projectId:"entrenamiento-cerebral",storageBucket:"entrenamiento-cerebral.firebasestorage.app",messagingSenderId:"121258466683",appId:"1:121258466683:web:880ec318374158c1a771de",measurementId:"G-MLP3DKV4HG"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),root=document.getElementById("root");
+root.innerHTML=`<style>*{box-sizing:border-box}body{margin:0;background:#f7f4ef;color:#202733;font-family:Arial,sans-serif}.wrap{max-width:720px;margin:40px auto;padding:16px}.card{background:white;border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.08)}h1{color:${NAVY}}button{border:0;border-radius:12px;padding:13px 18px;background:${CORAL};color:white;font-size:16px;cursor:pointer}button:disabled{opacity:.5}.status{margin-top:16px;padding:12px;border-radius:10px;background:#f2f3f5}</style><div class="wrap"><div class="card"><h1>Karlita · Semana 3</h1><p>Preparará cuatro días de entrenamiento. Se conservarán las semanas y respuestas anteriores.</p><button id="activate" disabled>Preparar Semana 3</button><div id="status" class="status">Preparando…</div></div></div>`;
+let targetId=null,week=null;
+async function loadWeek(){const res=await fetch("/karla-semana3-config.json",{cache:"no-store"});if(!res.ok)throw new Error("No pude cargar la configuración de la semana.");week=await res.json();}
+function maybeReady(){if(targetId&&week){document.getElementById("activate").disabled=false;document.getElementById("status").textContent="Lista. Actualizará únicamente la Semana 3 y conservará las anteriores.";}}
+loadWeek().then(maybeReady).catch(e=>{console.error(e);document.getElementById("status").textContent=e.message;});
+onAuthStateChanged(auth,async user=>{try{if(!user||user.email?.toLowerCase()!==ADMIN){document.getElementById("status").textContent="Entra primero a la app con tu cuenta de mentora y vuelve a abrir esta página.";return;}const snap=await getDocs(collection(db,"mentees"));const mentee=snap.docs.map(d=>({id:d.id,...d.data()})).find(m=>[m.name,m.fullName,m.displayName,m.nombre].some(v=>(v||"").trim().toLowerCase()==="karla alquinga")||(m.email||"").toLowerCase().includes("karla"));if(!mentee)throw new Error("No encontré a Karlita.");targetId=mentee.id;maybeReady();}catch(e){console.error(e);document.getElementById("status").textContent="No pude preparar la actualización.";}}});
+document.getElementById("activate").addEventListener("click",async()=>{const btn=document.getElementById("activate"),status=document.getElementById("status");try{btn.disabled=true;status.textContent="Preparando…";const weeksRef=doc(db,"mentees",targetId,"data","weeks"),weeksSnap=await getDoc(weeksRef),weeks=weeksSnap.exists()?[...(weeksSnap.data().weeks||[])]:[];if(weeks.length<2)throw new Error("El perfil todavía no tiene las semanas previas esperadas.");weeks[2]=week;await setDoc(weeksRef,{weeks,updatedAt:serverTimestamp()});await setDoc(doc(db,"mentees",targetId,"data","activeWeek"),{activeWeek:2,updatedAt:serverTimestamp()});status.style.background="#eaf7f0";status.style.color="#196c4c";status.textContent="✓ Semana 3 preparada. Karlita verá cuatro días de entrenamiento."; }catch(e){console.error(e);status.style.background="#fbecec";status.style.color="#a23838";status.textContent="No se pudo preparar: "+e.message;btn.disabled=false;}});
+</script></body></html>
