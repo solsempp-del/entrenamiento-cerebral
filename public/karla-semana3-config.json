@@ -1,0 +1,51 @@
+{
+  "label": "Semana 3 · Concentración sin autoexigencia",
+  "welcome": "Karlita, esta semana vamos a practicar concentración y a trabajar la presión que aparece cuando sientes que todavía falta algo. Harás una sola práctica por día. No tienes que hacerla perfecta ni recuperar días pendientes.",
+  "closing": "Terminaste la semana. Observa qué te ayudó a volver al presente y qué pensamientos aparecieron con más frecuencia. Lo revisaremos juntas en la próxima sesión.",
+  "days": [
+    {
+      "day": "Día 1",
+      "exercises": [
+        {
+          "type": "reflexion",
+          "title": "Respirar para aterrizar",
+          "instructions": "Haz respiración consciente durante 5 minutos: inhala contando 4 y exhala contando 6.\\n\\nAl terminar, responde brevemente:\\n\\n1. ¿Mi mente está igual, más tranquila o más acelerada?\\n2. ¿Cuál es la única cosa que necesito atender ahora?\\n\\nNo tienes que resolver todos los pendientes que aparezcan.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "day": "Día 2",
+      "exercises": [
+        {
+          "type": "reflexion",
+          "title": "Una sola cosa por ahora",
+          "instructions": "Elige una tarea pequeña y trabaja en ella durante 15 o 20 minutos con un temporizador.\\n\\nAntes de empezar escribe:\\n\\n• Mi tarea de ahora es…\\n• Solo necesito avanzar durante… minutos.\\n\\nSi aparece otra preocupación, anótala y vuelve a la tarea.\\n\\nAl terminar responde:\\n• ¿Pude mantenerme en la tarea?\\n• ¿Qué pensamiento intentó sacarme?\\n• ¿Qué hice para volver?",
+          "items": []
+        }
+      ]
+    },
+    {
+      "day": "Día 3",
+      "exercises": [
+        {
+          "type": "reflexion",
+          "title": "Pensamientos en pausa",
+          "instructions": "Durante 10 minutos realiza una actividad sencilla: estudiar, leer u ordenar algo.\\n\\nCada vez que aparezca un pensamiento pendiente, negativo o angustioso:\\n\\n1. No intentes resolverlo en ese momento.\\n2. Escríbelo en una lista.\\n3. Di mentalmente: «Lo vi. Lo revisaré después. Ahora vuelvo a esto».\\n4. Regresa a la actividad.\\n\\nAl finalizar responde:\\n• ¿Qué pensamiento apareció más?\\n• ¿Necesitaba resolverlo ahora?\\n• ¿Pude volver aunque el pensamiento siguiera allí?",
+          "items": []
+        }
+      ]
+    },
+    {
+      "day": "Día 4",
+      "exercises": [
+        {
+          "type": "reflexion",
+          "title": "Expectativa, realidad y siguiente paso",
+          "instructions": "Elige una meta que te esté generando presión y completa:\\n\\n• Yo esperaba que a estas alturas…\\n• La realidad actual es…\\n• Hay factores que no dependen completamente de mí, como…\\n• Lo que sí puedo hacer esta semana es…\\n• El siguiente paso pequeño y realista es…\\n\\nCierra con esta frase:\\n«Modificar el ritmo o el plazo no significa renunciar a mi meta. Significa ajustarla a la realidad para poder avanzar».",
+          "items": []
+        }
+      ]
+    }
+  ]
+}
