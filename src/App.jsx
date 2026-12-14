@@ -388,7 +388,7 @@ const KARLA_SEMANA_3 = {
       exercises: [{
         type: "reflexion",
         title: "Respirar para aterrizar",
-        instructions: "Haz respiración consciente durante 5 minutos: inhala contando 4 y exhala contando 6.\\n\\nAl terminar, responde brevemente:\\n\\n1. ¿Mi mente está igual, más tranquila o más acelerada?\\n2. ¿Cuál es la única cosa que necesito atender ahora?\\n\\nNo tienes que resolver todos los pendientes que aparezcan.",
+        instructions: "Haz respiración consciente durante 5 minutos: inhala contando 4 y exhala contando 6.\n\nAl terminar, responde brevemente:\n\n1. ¿Mi mente está igual, más tranquila o más acelerada?\n2. ¿Cuál es la única cosa que necesito atender ahora?\n\nNo tienes que resolver todos los pendientes que aparezcan.",
         items: []
       }]
     },
@@ -397,7 +397,7 @@ const KARLA_SEMANA_3 = {
       exercises: [{
         type: "reflexion",
         title: "Una sola cosa por ahora",
-        instructions: "Elige una tarea pequeña y trabaja en ella durante 15 o 20 minutos con un temporizador.\\n\\nAntes de empezar escribe:\\n\\n• Mi tarea de ahora es…\\n• Solo necesito avanzar durante… minutos.\\n\\nSi aparece otra preocupación, anótala y vuelve a la tarea.\\n\\nAl terminar responde:\\n• ¿Pude mantenerme en la tarea?\\n• ¿Qué pensamiento intentó sacarme?\\n• ¿Qué hice para volver?",
+        instructions: "Elige una tarea pequeña y trabaja en ella durante 15 o 20 minutos con un temporizador.\n\nAntes de empezar escribe:\n\n• Mi tarea de ahora es…\n• Solo necesito avanzar durante… minutos.\n\nSi aparece otra preocupación, anótala y vuelve a la tarea.\n\nAl terminar responde:\n• ¿Pude mantenerme en la tarea?\n• ¿Qué pensamiento intentó sacarme?\n• ¿Qué hice para volver?",
         items: []
       }]
     },
@@ -406,7 +406,7 @@ const KARLA_SEMANA_3 = {
       exercises: [{
         type: "reflexion",
         title: "Pensamientos en pausa",
-        instructions: "Durante 10 minutos realiza una actividad sencilla: estudiar, leer u ordenar algo.\\n\\nCada vez que aparezca un pensamiento pendiente, negativo o angustioso:\\n\\n1. No intentes resolverlo en ese momento.\\n2. Escríbelo en una lista.\\n3. Di mentalmente: «Lo vi. Lo revisaré después. Ahora vuelvo a esto».\\n4. Regresa a la actividad.\\n\\nAl finalizar responde:\\n• ¿Qué pensamiento apareció más?\\n• ¿Necesitaba resolverlo ahora?\\n• ¿Pude volver aunque el pensamiento siguiera allí?",
+        instructions: "Durante 10 minutos realiza una actividad sencilla: estudiar, leer u ordenar algo.\n\nCada vez que aparezca un pensamiento pendiente, negativo o angustioso:\n\n1. No intentes resolverlo en ese momento.\n2. Escríbelo en una lista.\n3. Di mentalmente: «Lo vi. Lo revisaré después. Ahora vuelvo a esto».\n4. Regresa a la actividad.\n\nAl finalizar responde:\n• ¿Qué pensamiento apareció más?\n• ¿Necesitaba resolverlo ahora?\n• ¿Pude volver aunque el pensamiento siguiera allí?",
         items: []
       }]
     },
@@ -415,35 +415,15 @@ const KARLA_SEMANA_3 = {
       exercises: [{
         type: "reflexion",
         title: "Expectativa, realidad y siguiente paso",
-        instructions: "Elige una meta que te esté generando presión y completa:\\n\\n• Yo esperaba que a estas alturas…\\n• La realidad actual es…\\n• Hay factores que no dependen completamente de mí, como…\\n• Lo que sí puedo hacer esta semana es…\\n• El siguiente paso pequeño y realista es…\\n\\nCierra con esta frase:\\n«Modificar el ritmo o el plazo no significa renunciar a mi meta. Significa ajustarla a la realidad para poder avanzar».",
+        instructions: "Elige una meta que te esté generando presión y completa:\n\n• Yo esperaba que a estas alturas…\n• La realidad actual es…\n• Hay factores que no dependen completamente de mí, como…\n• Lo que sí puedo hacer esta semana es…\n• El siguiente paso pequeño y realista es…\n\nCierra con esta frase:\n«Modificar el ritmo o el plazo no significa renunciar a mi meta. Significa ajustarla a la realidad para poder avanzar».",
         items: []
       }]
-    }
+    },
+    { day: "Día 5", exercises: [] },
+    { day: "Día 6", exercises: [] },
+    { day: "Día 7", exercises: [] }
   ]
 };
-async function ensureKarlaWeek(mentee, currentWeeks) {
-  const name = (mentee?.name || "").toLowerCase();
-  const isKarla = name.includes("karla") || name.includes("karlita");
-  if (!isKarla) {
-    return { weeks: currentWeeks, activeWeek: null };
-  }
-
-  const existingIndex = currentWeeks.findIndex(week => (week?.label || "").includes("Semana 3"));
-  const updatedWeeks = [...currentWeeks];
-
-  if (existingIndex >= 0) {
-    updatedWeeks[existingIndex] = KARLA_SEMANA_3;
-    await saveWeeksToDB(mentee.id, updatedWeeks);
-    await saveActiveWeekToDB(mentee.id, existingIndex);
-    return { weeks: updatedWeeks, activeWeek: existingIndex };
-  }
-
-  updatedWeeks.push(KARLA_SEMANA_3);
-  const karlaWeekIndex = updatedWeeks.length - 1;
-  await saveWeeksToDB(mentee.id, updatedWeeks);
-  await saveActiveWeekToDB(mentee.id, karlaWeekIndex);
-  return { weeks: updatedWeeks, activeWeek: karlaWeekIndex };
-}
 
 async function ensureGracielaMindfulnessWeek(mentee, currentWeeks) {
   const isGraciela = (mentee?.email || "").toLowerCase() === GRACIELA_EMAIL;
@@ -575,7 +555,7 @@ function ExCard({ex,di,ei,saved,onSave}) {
         {EX_TYPES[ex.type]?EX_TYPES[ex.type].icon:""} {EX_TYPES[ex.type]?EX_TYPES[ex.type].label:""}
       </span>
       <p style={{fontWeight:500,fontSize:14,margin:"0 0 6px",color:NAVY}}>{ex.title}</p>
-      <p style={{fontSize:13,color:"#888",margin:"0 0 10px",lineHeight:1.6}}>{ex.instructions}</p>
+      <p style={{fontSize:13,color:"#888",margin:"0 0 10px",lineHeight:1.6,whiteSpace:"pre-wrap"}}>{ex.instructions}</p>
       {(ex.type==="lectura"||ex.type==="video")&&ex.link&&(
         <a href={ex.link} target="_blank" rel="noreferrer" style={{display:"inline-block",marginBottom:12,color:CORAL,fontSize:13}}>
           {ex.type==="video"?"▶ Ver video":"📖 Abrir lectura"}
@@ -806,9 +786,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
     const mindfulnessSetup = await ensureGracielaMindfulnessWeek(m, w);
     w = mindfulnessSetup.weeks;
-    const karlaSetup = await ensureKarlaWeek(m, w);
-    w = karlaSetup.weeks;
-    const dbActiveWeek = karlaSetup.activeWeek ?? mindfulnessSetup.activeWeek ?? await getActiveWeekFromDB(m.id);
+    const dbActiveWeek = mindfulnessSetup.activeWeek ?? await getActiveWeekFromDB(m.id);
     const dbResponses = await getResponsesFromDB(m.id, dbActiveWeek);
 
     setWeeks(w);
@@ -1105,8 +1083,8 @@ const [createdInfo,setCreatedInfo] = useState(null);
       ?GRACIELA_SEMANA_17
       :savedWeek;
     const dp=week.days[day];
-    const wd=week.days.every((d,di)=>
-      d.exercises.length>0&&d.exercises.every((ex,ei)=>ex.externalOnly||(resps[di]&&resps[di][ei]))
+    const wd=week.days.some(d=>d.exercises.length>0)&&week.days.every((d,di)=>
+      d.exercises.every((ex,ei)=>ex.externalOnly||(resps[di]&&resps[di][ei]))
     );
     return (
       <div style={W}>
