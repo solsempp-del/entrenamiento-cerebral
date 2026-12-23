@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "./firebase";
+import { ReminderDeviceCard, ReminderSettingsPanel } from "./FreeReminders";
+import { revokeDeviceOnLogout } from "./freeReminderApi";
 import {
   getMenteesFromDB,
   getMenteeByIdentityFromDB,
@@ -1242,6 +1244,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
   }
 
   async function doLogout(){
+    if (user?.role === "mentee") await revokeDeviceOnLogout(user.id).catch(() => {});
     try {
       await signOut(auth);
     } catch (error) {
@@ -1540,6 +1543,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
           </div>
           <button style={OB()} onClick={doLogout}>Salir</button>
         </div>
+        <ReminderDeviceCard menteeId={user.id} />
         {weeks.length>1&&(
           <div style={{marginBottom:12}}>
             <p style={{fontSize:12,color:"#aaa",margin:"0 0 6px"}}>Mis semanas:</p>
@@ -1775,6 +1779,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
             )}
             <div style={{display:"flex",gap:6,marginBottom:"1rem"}}>
               <button style={TB(sTab==="resp")} onClick={()=>setSTab("resp")}>Respuestas</button>
+              <button style={TB(sTab==="reminders")} onClick={()=>setSTab("reminders")}>Recordatorios</button>
               <button style={TB(sTab==="plan")} onClick={()=>{if(curW){setEWeek(JSON.parse(JSON.stringify(curW)));setEWi(mawi);}setSTab("plan");}}>Editar plan</button>
             </div>
             {(selM.email||"").toLowerCase()===GRACIELA_EMAIL&&(
@@ -1784,6 +1789,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
                 <a href="/graciela-sesion17.html" style={{...PB(),display:"inline-block",textDecoration:"none"}}>Abrir entrenamiento</a>
               </div>
             )}
+            {sTab==="reminders"&&<ReminderSettingsPanel key={selM.id} mentee={selM}/>}
             {sTab==="resp"&&curW&&(
               <div>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:"1rem"}}>
