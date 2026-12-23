@@ -500,20 +500,114 @@ const TEMPLATES = {
     name: "Karlita · Semana 3 · Concentración sin autoexigencia",
     ...KARLA_SEMANA_3
   },
-  paolaSemana1: {
-    name: "Paola · Semana 1 · Enfoque y primer paso",
+  paolaSemana2: {
+    name: "Paola · Semana 2 · Puntos importantes",
     ...{
-      "label": "Semana 1 · Enfoque y primer paso",
-      "welcome": "Paola, esta semana practicaremos el ejercicio del punto por la mañana y por la tarde. También haremos una pausa breve de respiración y empezaremos una sola cosa pequeña con cronómetro.\n\nDe la sesión anterior: revisa tu agenda antes de aceptar más compromisos; cuida tu meta de no pasar de dos citas al día y elige pocas prioridades. Si los pensamientos se acumulan, anótalos para volver a lo que estabas haciendo. Puedes apoyarte en compañía cuando te ayude a arrancar.",
-      "closing": "Terminaste la semana. Cuéntame qué práctica te resultó más fácil de repetir y qué te ayudó a empezar una cosa pequeña.",
+      "label": "Semana 2 · Puntos importantes",
+      "welcome": "",
+      "closing": "",
       "days": [
         {
           "day": "Día 1",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 2",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 3",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 4",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 5",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 6",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 7",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión anterior",
+              "instructions": "• Revisa tu agenda antes de aceptar más compromisos. Tu meta es no pasar de dos citas al día.\n\n• Mira tus pendientes y elige de una a tres prioridades para el día.\n\n• Haz una pausa breve de respiración y únela a una rutina que ya tengas.\n\n• Si te ayuda, busca compañía para arrancar una tarea. El movimiento y el ejercicio pueden retomarse gradualmente.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  paolaSemana3: {
+    name: "Paola · Semana 3 · Enfoque y primer paso",
+    ...{
+      "label": "Semana 3 · Enfoque y primer paso",
+      "welcome": "Paola, esta semana practicaremos el enfoque y el inicio de tareas con pasos pequeños. Puedes hacer las prácticas a tu ritmo.",
+      "closing": "Terminaste la semana. Cuéntame qué te ayudó a enfocar tu atención, descansar y empezar una tarea.",
+      "days": [
+        {
+          "day": "Día 1",
+          "exercises": [
+            {
+              "type": "lectura",
+              "title": "Puntos importantes de la sesión de hoy",
+              "instructions": "• Practica el ejercicio del punto por la mañana y por la tarde.\n\n• Haz una pausa breve de respiración.\n\n• Si estás cansada, puedes tomar una siesta de hasta 25 minutos antes del almuerzo.\n\n• Para empezar una tarea, elige una cosa pequeña, usa el cronómetro por 30 minutos y detente cuando suene.\n\n• Activa una alarma para avisarte que se acerca la hora de tu rutina para dormir y cuidar tus horas de sueño.",
+              "items": []
+            },
+            {
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -541,7 +635,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -549,7 +643,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
@@ -559,9 +653,10 @@ const TEMPLATES = {
           "day": "Día 2",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -589,7 +684,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -597,7 +692,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
@@ -607,9 +702,10 @@ const TEMPLATES = {
           "day": "Día 3",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -637,7 +733,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -645,7 +741,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
@@ -655,9 +751,10 @@ const TEMPLATES = {
           "day": "Día 4",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -685,7 +782,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -693,7 +790,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
@@ -703,9 +800,10 @@ const TEMPLATES = {
           "day": "Día 5",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -733,7 +831,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -741,7 +839,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
@@ -751,9 +849,10 @@ const TEMPLATES = {
           "day": "Día 6",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -781,7 +880,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -789,7 +888,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
@@ -799,9 +898,10 @@ const TEMPLATES = {
           "day": "Día 7",
           "exercises": [
             {
-              "type": "enfoque",
+              "type": "video",
               "title": "El punto · mañana y tarde",
-              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "instructions": "Haz el ejercicio una vez por la mañana y una vez por la tarde.",
+              "link": "https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
               "hideFreeText": true,
               "items": [
                 "Lo hice por la mañana",
@@ -829,7 +929,7 @@ const TEMPLATES = {
             },
             {
               "type": "conductual",
-              "title": "Sueño y descanso",
+              "title": "Sueño y siesta",
               "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
               "placeholder": "¿Pude atender mi descanso hoy?",
               "items": []
@@ -837,7 +937,7 @@ const TEMPLATES = {
             {
               "type": "libre",
               "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
-              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes compartir cualquier otra cosa. Puedes dejar este espacio en blanco.",
               "placeholder": "Escribe aquí si quieres contarme algo.",
               "items": []
             }
