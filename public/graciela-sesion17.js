@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where, getFirestore, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const NAVY="#0f243e", CORAL="#dd6d60", BEIGE="#d6c7b1";
 const ADMIN_EMAIL="solsempp@gmail.com", TARGET_EMAIL="gracyromero3@gmail.com";
@@ -218,12 +218,12 @@ function renderTransfer(){
 }
 
 async function resolveMentee(user){
-  const snap=await getDocs(collection(db,"mentees"));
-  const all=snap.docs.map(d=>({id:d.id,...d.data()}));
-  const email=(user?.email||"").toLowerCase();
-  if(email===TARGET_EMAIL) return all.find(m=>(m.email||"").toLowerCase()===TARGET_EMAIL);
-  if(email===ADMIN_EMAIL) return all.find(m=>(m.email||"").toLowerCase()===TARGET_EMAIL);
-  return null;
+  if (!user) return null;
+  const email = (user.email || "").toLowerCase();
+  if (email !== ADMIN_EMAIL && email !== TARGET_EMAIL) return null;
+  const snapshot = await getDocs(query(collection(db,"mentees"),where("email","==",TARGET_EMAIL)));
+  const eligible = snapshot.docs.filter(d => d.data().active === true);
+  return eligible.length === 1 ? {...eligible[0].data(), id:eligible[0].id} : null;
 }
 
 async function saveRound(key, payload){

@@ -3,6 +3,7 @@ import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "./firebase";
 import {
   getMenteesFromDB,
+  getMenteeByIdentityFromDB,
   saveMenteeToDB,
   saveWeeksToDB,
   getWeeksFromDB,
@@ -501,8 +502,6 @@ const TEMPLATES = {
   }
 };
 // ── Storage helpers ──────────────────────────────────────
-function getMentees() { try { return JSON.parse(localStorage.getItem("sol_mentees")||"[]"); } catch { return []; } }
-function saveMentees(l) { try { localStorage.setItem("sol_mentees",JSON.stringify(l)); } catch {} }
 function getWeeks(uid) { try { return JSON.parse(localStorage.getItem("sol_weeks_"+uid)||"[]"); } catch { return []; } }
 function saveWeeks(uid,w) { try { localStorage.setItem("sol_weeks_"+uid,JSON.stringify(w)); } catch {} }
 function getAW(uid) { try { const v=localStorage.getItem("sol_aw_"+uid); return v!==null?parseInt(v):0; } catch { return 0; } }
@@ -548,7 +547,7 @@ function ExCard({ex,di,ei,saved,onSave}) {
   useEffect(()=>{setText(saved?saved.text||"":"");setScore(saved?saved.score||null:null);setChecks(saved?saved.checks||{}:{});},[saved]);
   const tc = TAG_COLORS[ex.type]||["#eee","#555"];
   const hasChk = ["checklist","mindfulness","reto","gimnasia","enfoque","conductual","respiracion","habito","lectura","video"].includes(ex.type);
-  function save(){onSave(di,ei,{text,score,checks});setOk(true);setTimeout(()=>setOk(false),1500);}
+  async function save(){try {await onSave(di,ei,{text,score,checks});setOk(true);setTimeout(()=>setOk(false),1500);} catch {setOk(false);}}
   return (
     <div style={{...C,borderLeft:"3px solid "+CORAL}}>
       <span style={{background:tc[0],color:tc[1],fontSize:12,padding:"3px 10px",borderRadius:6,display:"inline-block",marginBottom:8}}>
@@ -717,100 +716,82 @@ export default function App() {
 const [nn,setNn] = useState("");
 const [ne,setNe] = useState("");
 const [np,setNp] = useState(() => generateTempPassword());
+ const [authUid,setAuthUid] = useState("");
+ const [loginBusy,setLoginBusy] = useState(false);
 const [nadd,setNadd] = useState("");
 const [createdInfo,setCreatedInfo] = useState(null);
   const [cdel,setCdel] = useState(null);
 
   useEffect(() => {
-    async function loadMentees() {
-      try {
-        const dbMentees = await getMenteesFromDB();
-
-        if (dbMentees.length > 0) {
-          setMentees(dbMentees);
-          saveMentees(dbMentees);
-        } else {
-          setMentees(getMentees());
-        }
-      } catch (error) {
-        console.error("Error cargando mentees:", error);
-        setMentees(getMentees());
-      }
-    }
-
-    loadMentees();
+    try { localStorage.removeItem("sol_mentees"); } catch {}
   }, []);
 
   const doy = Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/(1000*60*60*24));
   const phrase = DAILY_PHRASES[doy%DAILY_PHRASES.length];
 
- async function openSessionByEmail(email, dbMentees = null) {
-  const cleanEmail = email ? email.toLowerCase() : "";
-
-  if (cleanEmail === ADMIN_EMAIL) {
-    const freshMentees = dbMentees || await getMenteesFromDB();
-    setUser({ id: "sol", name: "Sol Sempértegui", role: "mentor", email: ADMIN_EMAIL });
-    setLe("");
-    setMentees(freshMentees);
-    saveMentees(freshMentees);
-    setView("mentor");
-    return;
-  }
-
-  const freshMentees = dbMentees || await getMenteesFromDB();
-  const mentee = freshMentees.find(x => x.email && x.email.toLowerCase() === cleanEmail && x.active);
-
-  if (!mentee) {
-    setLe("Este correo no está registrado. Escríbele a Sol.");
-    return;
-  }
-
-  await openMenteeSession(mentee, freshMentees);
-}
-
-  async function openMenteeSession(m, dbMentees = null) {
-    setUser({ ...m, role: "mentee" });
-    setLe("");
-
-    if (dbMentees) {
-      setMentees(dbMentees);
-      saveMentees(dbMentees);
+  async function openAuthenticatedSession(account) {
+    const email = account.email?.trim().toLowerCase();
+    if (!email) throw new Error("Cuenta sin correo.");
+    if (email === ADMIN_EMAIL) {
+      const freshMentees = await getMenteesFromDB();
+      setUser({ id: "sol", name: "Sol Sempértegui", role: "mentor", email: ADMIN_EMAIL });
+      setMentees(freshMentees);
+      setLe("");
+      setMp("");
+      setView("mentor");
+      return;
     }
-
-    let w = await getWeeksFromDB(m.id);
-
+    const mentee = await getMenteeByIdentityFromDB(account.uid, email);
+    if (!mentee || !mentee.active) {
+      const err = new Error("Este correo no tiene un perfil activo. Escríbele a Sol.");
+      err.code = "mentees/profile-inactive";
+      throw err;
+    }
+    const w = await getWeeksFromDB(mentee.id);
     if (w.length === 0) {
-      w = [newWeek(1)];
-      await saveWeeksToDB(m.id, w);
+      const err = new Error("Tu plan aún no está disponible. Escríbele a Sol.");
+      err.code = "mentees/plan-pending";
+      throw err;
     }
-
-    const mindfulnessSetup = await ensureGracielaMindfulnessWeek(m, w);
-    w = mindfulnessSetup.weeks;
-    const dbActiveWeek = mindfulnessSetup.activeWeek ?? await getActiveWeekFromDB(m.id);
-    const dbResponses = await getResponsesFromDB(m.id, dbActiveWeek);
-
+    const storedActive = await getActiveWeekFromDB(mentee.id);
+    const activeWeek = Number.isInteger(storedActive) && storedActive >= 0 && storedActive < w.length ? storedActive : 0;
+    const dbResponses = await getResponsesFromDB(mentee.id, activeWeek);
+    setMentees([]);
+    setUser({ ...mentee, role: "mentee" });
     setWeeks(w);
-    setAwi(dbActiveWeek);
+    setAwi(activeWeek);
     setResps(dbResponses);
     setDay(0);
+    setLe("");
+    setMp("");
     setView("mentee");
   }
 
   async function doEmailLogin() {
+    if (loginBusy) return;
     const email = me.trim().toLowerCase();
     const password = mp;
-
     if (!email || !password) {
       setLe("Completa correo y contraseña.");
       return;
     }
-
+    setLoginBusy(true);
+    setLe("");
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      await openSessionByEmail(email);
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      await openAuthenticatedSession(credential.user);
     } catch (error) {
-      console.error("Error ingresando con correo:", error);
-      setLe("Correo o contraseña incorrectos.");
+      console.error("Error ingresando:", error.code || error.message);
+      await signOut(auth).catch(() => {});
+      setUser(null);
+      setMentees([]);
+      setMp("");
+      if (error.code?.startsWith("mentees/")) setLe(error.message);
+      else if (error.code === "permission-denied") setLe("No tienes permiso para este perfil. Escríbele a Sol.");
+      else if (error.code?.startsWith("auth/")) setLe("No se pudo ingresar. Verifica tu correo y contraseña.");
+      else setLe("No se pudo cargar tu plan. Intenta de nuevo con conexión.");
+    } finally {
+      setLoginBusy(false);
     }
   }
 
@@ -822,6 +803,17 @@ const [createdInfo,setCreatedInfo] = useState(null);
     }
 
     setUser(null);
+    setMentees([]);
+    setMWeeks([]);
+    setMawi(0);
+    setMActiveWeek(0);
+    setEWeek(null);
+    setEWi(null);
+    setCdel(null);
+    setNn("");
+    setNe("");
+    setAuthUid("");
+    setNp(generateTempPassword());
     setView("login");
     setLu("");
     setLp("");
@@ -839,8 +831,12 @@ const [createdInfo,setCreatedInfo] = useState(null);
   }
 
   async function doAdd() {
-    if (!nn.trim() || !ne.trim()) {
-      setNadd("Completa nombre y correo.");
+    if (!nn.trim() || !ne.trim() || !authUid.trim()) {
+      setNadd("Completa nombre, correo y UID de Firebase Authentication.");
+      return;
+    }
+    if (mentees.some(m => m.email?.toLowerCase() === ne.trim().toLowerCase() || m.authUid === authUid.trim())) {
+      setNadd("Ya existe un perfil con este correo o UID.");
       return;
     }
 
@@ -853,6 +849,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
       id,
       name: nn.trim(),
       email: ne.trim().toLowerCase(),
+      authUid: authUid.trim(),
       active: true,
       createdAt: new Date().toLocaleDateString("es-EC")
     };
@@ -865,7 +862,6 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
       const updatedMentees = [...mentees, newMentee];
 
-      saveMentees(updatedMentees);
       setMentees(updatedMentees);
 
       setCreatedInfo({
@@ -876,6 +872,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
       setNn("");
       setNe("");
+      setAuthUid("");
       setNp(generateTempPassword());
       setNadd("");
     } catch (error) {
@@ -899,7 +896,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
     }
 
     const u = mentees.map(m => m.id === id ? updated : m);
-    saveMentees(u);
+
     setMentees(u);
   }
 
@@ -908,7 +905,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
       await deleteMenteeFromDB(id);
       delAll(id);
       const u = mentees.filter(m => m.id !== id);
-      saveMentees(u);
+
       setMentees(u);
       if(selId === id) setSelId(null);
       setCdel(null);
@@ -920,6 +917,8 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
   async function doSel(id) {
   setSelId(id);
+    setMWeeks([]);
+    setMResps({});
   setMDay(0);
   setSTab("resp");
 
@@ -944,18 +943,10 @@ const [createdInfo,setCreatedInfo] = useState(null);
   } catch (error) {
     console.error("Error cargando semanas desde Firebase:", error);
 
-    let w = getWeeks(id);
-    if (w.length === 0) {
-      w = [newWeek(1)];
-      saveWeeks(id, w);
-    }
-
-    const localActiveWeek = getAW(id);
-
-    setMWeeks(w);
-    setMawi(localActiveWeek);
-    setMActiveWeek(localActiveWeek);
-    setMResps(getR(id, localActiveWeek));
+    setSelId(null);
+    setMWeeks([]);
+    setMResps({});
+    alert("No se pudo cargar el perfil desde Firebase. Vuelve a intentar.");
   }
 }
 
@@ -1070,7 +1061,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
           {le&&<p style={{color:CORAL,fontSize:13,margin:"0 0 12px"}}>{le}</p>}
 
-          <button style={{...PB(),width:"100%"}} onClick={doEmailLogin}>Ingresar</button>
+          <button style={{...PB(),width:"100%"}} onClick={doEmailLogin} disabled={loginBusy}>{loginBusy?"Ingresando…":"Ingresar"}</button>
         </div>
       </div>
     );
@@ -1111,12 +1102,14 @@ const [createdInfo,setCreatedInfo] = useState(null);
                 <button key={i} style={WB(awi===i,isWDone(weeks,i,user.id))} onClick={async () => {
                   setAwi(i);
                   setDay(0);
+                  setResps({});
                   try {
                     const dbResponses = await getResponsesFromDB(user.id, i);
                     setResps(dbResponses);
                   } catch (error) {
                     console.error("Error cargando respuestas de la semana:", error);
-                    setResps(getR(user.id, i));
+                    setResps({});
+                    alert("No se pudieron cargar tus respuestas. Vuelve a intentar.");
                   }
                 }}>
                   S{i+1}{isWDone(weeks,i,user.id)?" ✓":""}
@@ -1161,13 +1154,8 @@ const [createdInfo,setCreatedInfo] = useState(null);
   } catch (error) {
     console.error("Error guardando respuesta en Firebase:", error);
 
-    setR(user.id, awi, di, ei, val);
-    setResps(r => {
-      const u = { ...r };
-      if (!u[di]) u[di] = {};
-      u[di][ei] = { ...val, at: new Date().toLocaleString("es-EC") };
-      return u;
-    });
+    alert("No se pudo guardar tu respuesta. Revisa tu conexión o contacta a Sol e inténtalo otra vez.");
+    throw error;
   }
 }}
               />
@@ -1271,11 +1259,15 @@ const [createdInfo,setCreatedInfo] = useState(null);
               </div>
             </div>
             <p style={{fontSize:12,color:"#888",margin:"0 0 16px",lineHeight:1.5}}>
-              Esta contraseña no se guarda aquí. Crea el usuario en Firebase Authentication con el mismo correo y esta contraseña temporal.
+              Crea primero el usuario en Firebase Authentication con el mismo correo y contraseña temporal. Copia su UID y úsalo abajo. La contraseña no se guarda en el perfil.
             </p>
+            <div style={{marginBottom:14}}>
+              <label style={{fontSize:13,color:"#666",display:"block",marginBottom:4}}>UID del usuario en Firebase Authentication</label>
+              <input style={I} value={authUid} onChange={e=>setAuthUid(e.target.value)} placeholder="Pega el UID del usuario creado"/>
+            </div>
             {createdInfo&&(
               <div style={{background:"#E8F5E9",border:"0.5px solid #A5D6A7",borderRadius:8,padding:"12px",marginBottom:14}}>
-                <p style={{fontSize:13,fontWeight:500,color:"#2E7D32",margin:"0 0 8px"}}>Mentee creado. Ahora crea su acceso en Firebase Authentication:</p>
+                <p style={{fontSize:13,fontWeight:500,color:"#2E7D32",margin:"0 0 8px"}}>Mentee creado y vinculado a su cuenta de Firebase:</p>
                 <p style={{fontSize:13,margin:"3px 0"}}>Nombre: {createdInfo.name}</p>
                 <p style={{fontSize:13,margin:"3px 0"}}>Correo: {createdInfo.email}</p>
                 <p style={{fontSize:13,margin:"3px 0"}}>Contraseña temporal: {createdInfo.password}</p>
@@ -1317,7 +1309,8 @@ const [createdInfo,setCreatedInfo] = useState(null);
                       setMResps(dbResponses);
                     } catch (error) {
                       console.error("Error cargando respuestas para mentora:", error);
-                      setMResps(getR(selId, i));
+                      setMResps({});
+                      alert("No se pudieron cargar las respuestas. Vuelve a intentar.");
                     }
                   }}>
                     S{i+1}{isWDone(mWeeks,i,selId)?" ✓":""}
