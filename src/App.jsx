@@ -499,6 +499,352 @@ const TEMPLATES = {
   karlaSemana3: {
     name: "Karlita · Semana 3 · Concentración sin autoexigencia",
     ...KARLA_SEMANA_3
+  },
+  paolaSemana1: {
+    name: "Paola · Semana 1 · Enfoque y primer paso",
+    ...{
+      "label": "Semana 1 · Enfoque y primer paso",
+      "welcome": "Paola, esta semana practicaremos el ejercicio del punto por la mañana y por la tarde. También haremos una pausa breve de respiración y empezaremos una sola cosa pequeña con cronómetro.\n\nDe la sesión anterior: revisa tu agenda antes de aceptar más compromisos; cuida tu meta de no pasar de dos citas al día y elige pocas prioridades. Si los pensamientos se acumulan, anótalos para volver a lo que estabas haciendo. Puedes apoyarte en compañía cuando te ayude a arrancar.",
+      "closing": "Terminaste la semana. Cuéntame qué práctica te resultó más fácil de repetir y qué te ayudó a empezar una cosa pequeña.",
+      "days": [
+        {
+          "day": "Día 1",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 2",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 3",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 4",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 5",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 6",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "day": "Día 7",
+          "exercises": [
+            {
+              "type": "enfoque",
+              "title": "El punto · mañana y tarde",
+              "instructions": "Haz el ejercicio del punto una vez por la mañana y una vez por la tarde. Abre el video y sigue sus indicaciones.\n\nVIDEO: https://drive.google.com/file/d/1VTmSAZtDOOYJvuYbQzEsz_hMswvCXAqN/view?usp=drivesdk",
+              "hideFreeText": true,
+              "items": [
+                "Lo hice por la mañana",
+                "Lo hice por la tarde"
+              ]
+            },
+            {
+              "type": "respiracion",
+              "title": "Respiración · 2 minutos",
+              "instructions": "Tómate dos minutos para notar cómo entra y sale el aire. Respira de forma cómoda y deja que la exhalación sea un poco más larga. Si aparecen pensamientos, vuelve a sentir una respiración.",
+              "placeholder": "¿Cómo te sentiste después?",
+              "items": [
+                "Hice la pausa de respiración"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Una cosa pequeña, con cronómetro",
+              "instructions": "Elige una sola cosa pequeña de la casa. Define el primer paso, pon el cronómetro por 30 minutos y trabaja solo en eso. Cuando suene, puedes parar; no necesitas terminar toda la tarea.\n\nSi aparecen otras cosas, anótalas para después.",
+              "placeholder": "¿Qué elegí? ¿Pude volver a esa sola cosa?",
+              "items": [
+                "Elegí una sola cosa",
+                "Puse el cronómetro"
+              ]
+            },
+            {
+              "type": "conductual",
+              "title": "Sueño y descanso",
+              "instructions": "Deja activa una alarma que te avise que se acerca la hora de empezar tu rutina para dormir.\n\nSi hoy estás muy cansada, puedes hacer una siesta breve de hasta 25 minutos antes del almuerzo. Es opcional.",
+              "placeholder": "¿Pude atender mi descanso hoy?",
+              "items": []
+            },
+            {
+              "type": "libre",
+              "title": "¿Cómo te fue? ¿Algo más que quieras contarme?",
+              "instructions": "Cuéntame brevemente cómo te fue con las prácticas, qué te ayudó o qué se te hizo difícil. También puedes escribir cualquier otra cosa que quieras compartir. Puedes dejar este espacio en blanco.",
+              "placeholder": "Escribe aquí si quieres contarme algo.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
   }
 };
 // ── Storage helpers ──────────────────────────────────────
