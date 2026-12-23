@@ -958,7 +958,7 @@ function getR(uid,wi) { const o={}; for(let i=0;i<7;i++){try{const v=localStorag
 function setR(uid,wi,di,ei,val) { try{const k="sol_r_"+uid+"_"+wi+"_"+di;const d=JSON.parse(localStorage.getItem(k)||"{}");d[ei]={...val,at:new Date().toLocaleString("es-EC")};localStorage.setItem(k,JSON.stringify(d));}catch{} }
 function delAll(uid) { const ws=getWeeks(uid); ws.forEach((_,wi)=>{for(let i=0;i<7;i++)localStorage.removeItem("sol_r_"+uid+"_"+wi+"_"+i);}); localStorage.removeItem("sol_weeks_"+uid); localStorage.removeItem("sol_aw_"+uid); }
 function newWeek(n) { return {label:"Semana "+n,welcome:"",closing:"",createdAt:new Date().toLocaleDateString("es-EC"),days:DAYS.map(d=>({day:d,exercises:[]}))}; }
-function isWDone(weeks,wi,uid) { const w=weeks[wi]; if(!w)return false; const r=getR(uid,wi); return w.days.every((d,di)=>{ if(d.exercises.length===0)return true; return d.exercises.every((_,ei)=>r[di]&&r[di][ei]); }); }
+function isWDone(weeks,wi,uid) { const w=weeks[wi]; if(!w)return false; const r=getR(uid,wi); return w.days.every((d,di)=>{ if(d.exercises.length===0)return true; return d.exercises.every((ex,ei)=>ex.responseMode==="none"||r[di]&&r[di][ei]); }); }
 function generateTempPassword() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
   let raw = "";
@@ -996,6 +996,39 @@ function ExCard({ex,di,ei,saved,onSave}) {
   const tc = TAG_COLORS[ex.type]||["#eee","#555"];
   const hasChk = ["checklist","mindfulness","reto","gimnasia","enfoque","conductual","respiracion","habito","lectura","video"].includes(ex.type);
   async function save(){try {await onSave(di,ei,{text,score,checks});setOk(true);setTimeout(()=>setOk(false),1500);} catch {setOk(false);}}
+  const [choiceBusy,setChoiceBusy]=useState(false);
+  const [choiceError,setChoiceError]=useState("");
+  useEffect(()=>{setChoiceError("");setOk(false)},[ex.title]);
+  async function saveChoice(value){
+    if(choiceBusy)return;
+    setChoiceBusy(true);setChoiceError("");setOk(false);
+    try{await onSave(di,ei,{text:value,score:null,checks:{}});setOk(true);}
+    catch{setChoiceError("No se pudo guardar. Intenta de nuevo.");}
+    finally{setChoiceBusy(false);}
+  }
+  // Explicit modes are opt-in per exercise. Legacy cards remain unchanged.
+  if(ex.responseMode==="none"||ex.responseMode==="singleChoice"){
+    const choices=Array.isArray(ex.responseOptions)?ex.responseOptions:[];
+    return (
+      <section style={{...C,borderLeft:"3px solid "+CORAL}}>
+        <p style={{fontWeight:600,fontSize:15,margin:"0 0 8px",color:NAVY}}>{ex.title}</p>
+        <p style={{fontSize:14,color:"#555",lineHeight:1.6,whiteSpace:"pre-wrap",margin:"0 0 8px"}}>{ex.instructions}</p>
+        {ex.responseMode==="singleChoice"&&(
+          <>
+            <p style={{fontSize:13,fontWeight:500,margin:"16px 0 8px",color:NAVY}}>{ex.responseQuestion||"¿Cómo te fue?"}</p>
+            <div style={{display:"flex",flexDirection:"column",gap:8}} role="group" aria-label={ex.responseQuestion||"Respuesta"}>
+              {choices.map(value=><button key={value} type="button" aria-pressed={saved?.text===value} disabled={choiceBusy}
+                onClick={()=>void saveChoice(value)}
+                style={{...OB(saved?.text===value?NAVY:CORAL,{textAlign:"left",padding:"10px 12px",width:"100%",background:saved?.text===value?"#e9f1f4":"#fff",fontWeight:saved?.text===value?600:400,fontSize:14})}}>
+                {saved?.text===value?"✓ ":""}{value}
+              </button>)}
+            </div>
+            <p role="status" style={{fontSize:12,color:choiceError?"#a33":"#1D9E75",margin:"8px 0 0",minHeight:16}}>{choiceError||(choiceBusy?"Guardando…":(saved||ok)?"Guardado":"")}</p>
+          </>
+        )}
+      </section>
+    );
+  }
   return (
     <div style={{...C,borderLeft:"3px solid "+CORAL}}>
       <span style={{background:tc[0],color:tc[1],fontSize:12,padding:"3px 10px",borderRadius:6,display:"inline-block",marginBottom:8}}>
