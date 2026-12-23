@@ -2,6 +2,8 @@ import {
   collection,
   doc,
   getDocs,
+  query,
+  where,
   getDoc,
   setDoc,
   updateDoc,
@@ -14,9 +16,23 @@ import { db } from "./firebase";
 export async function getMenteesFromDB() {
   const snapshot = await getDocs(collection(db, "mentees"));
   return snapshot.docs.map(docItem => ({
-    id: docItem.id,
-    ...docItem.data()
+    ...docItem.data(),
+    id: docItem.id
   }));
+}
+
+export async function getMenteeByIdentityFromDB(authUid, email) {
+  const profiles = collection(db, "mentees");
+  let snapshot;
+  try {
+    snapshot = await getDocs(query(profiles, where("email", "==", email)));
+  } catch (error) {
+    if (error.code !== "permission-denied") throw error;
+    snapshot = await getDocs(query(profiles, where("authUid", "==", authUid), where("email", "==", email)));
+  }
+  const active = snapshot.docs.filter(item => item.data().active === true);
+  if (active.length !== 1) return null;
+  return { ...active[0].data(), id: active[0].id };
 }
 
 export async function saveMenteeToDB(mentee) {
@@ -101,7 +117,7 @@ export async function saveResponseToDB(uid, weekIndex, dayIndex, exerciseIndex, 
   await setDoc(doc(db, "mentees", uid, "responses", String(weekIndex)), {
     responses: updatedResponses,
     updatedAt: serverTimestamp()
-  });
+  }, { merge: true });
 
   return updatedResponses;
 }

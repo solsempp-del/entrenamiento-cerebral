@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMentor() {
+      return request.auth != null && request.auth.uid == 'MENTOR_UID';
+    }
+    function signedWithEmail() {
+      return request.auth != null && request.auth.token.email is string;
+    }
+    // Legacy accounts: actual UID-to-email bindings belong in the private console.
+    function existingAccount() {
+      return signedWithEmail() && {
+        'LEGACY_UID': 'legacy@example.invalid'
+      }.get(request.auth.uid, '') == request.auth.token.email;
+    }
+    function owns(profile) {
+      return signedWithEmail() && profile.email == request.auth.token.email &&
+        (existingAccount() || profile.authUid == request.auth.uid);
+    }
+    function ownsActive(menteeId) {
+      let profile = get(/databases/$(database)/documents/mentees/$(menteeId));
+      return owns(profile.data) && profile.data.active == true;
+    }
+    function validResponse() {
+      return request.resource.data.keys().hasOnly(['responses', 'session17', 'updatedAt']) &&
+        request.resource.data.updatedAt == request.time &&
+        (!('responses' in request.resource.data) || request.resource.data.responses is map) &&
+        (!('session17' in request.resource.data) || request.resource.data.session17 is map) &&
+        (('responses' in request.resource.data) || ('session17' in request.resource.data));
+    }
+    match /mentees/{menteeId} {
+      allow get, list: if isMentor() || owns(resource.data);
+      allow create, update, delete: if isMentor();
+      match /data/{docId} {
+        allow get: if isMentor() || (docId in ['weeks', 'activeWeek'] && ownsActive(menteeId));
+        allow list, create, update, delete: if isMentor();
+      }
+      match /responses/{weekIndex} {
+        allow read: if isMentor() || ownsActive(menteeId);
+        allow create, update: if isMentor() || (ownsActive(menteeId) && validResponse());
+        allow delete: if isMentor();
+      }
+      // Preserve mentor access to old/other records; mentees cannot access them.
+      match /{subpath=**} {
+        allow read, write: if isMentor();
+      }
+    }
+  }
+}

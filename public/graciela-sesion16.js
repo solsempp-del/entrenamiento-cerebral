@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { collection, doc, getDoc, getDocs, query, where, getFirestore, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const NAVY = "#0f243e";
 const CORAL = "#dd6d60";
@@ -172,14 +172,13 @@ onAuthStateChanged(auth, async user => {
     return;
   }
   try {
-    const snapshot = await getDocs(collection(db, "mentees"));
     const email = (user.email || "").toLowerCase();
-    let mentee = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).find(m => (m.email || "").toLowerCase() === email);
-    if (!mentee && email === ADMIN_EMAIL) {
-      mentee = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).find(m => (m.email || "").toLowerCase() === TARGET_EMAIL);
-      isPreview = true;
-    }
-    if (!mentee) throw new Error("No se encontró el perfil.");
+    if (email !== ADMIN_EMAIL && email !== TARGET_EMAIL) throw new Error("Práctica no disponible para esta cuenta.");
+    const snapshot = await getDocs(query(collection(db, "mentees"), where("email", "==", TARGET_EMAIL)));
+    const eligible = snapshot.docs.filter(d => d.data().active === true);
+    if (eligible.length !== 1) throw new Error("Perfil no disponible.");
+    const mentee = { ...eligible[0].data(), id: eligible[0].id };
+    isPreview = email === ADMIN_EMAIL;
     menteeId = mentee.id;
     $("authStatus").textContent = isPreview ? "Modo revisión de Sol: puedes probar el flujo; no se guardarán resultados." : "Lista. Tus respuestas se irán guardando mientras avanzas.";
     $("startBtn").disabled = false;
