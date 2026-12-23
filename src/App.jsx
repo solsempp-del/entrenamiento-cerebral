@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "./firebase";
+import { ReminderSettingsPanel, ReminderDeviceCard } from "./ReminderControls";
+import { revokeReminderDeviceOnLogout } from "./reminderApi";
 import {
   getMenteesFromDB,
   saveMenteeToDB,
@@ -816,6 +818,9 @@ const [createdInfo,setCreatedInfo] = useState(null);
 
   async function doLogout(){
     try {
+      if (user?.role === "mentee") await revokeReminderDeviceOnLogout(user.id);
+    } catch { /* Never block sign-out if reminder cleanup fails. */ }
+    try {
       await signOut(auth);
     } catch (error) {
       console.error("Error cerrando sesión:", error);
@@ -1103,6 +1108,7 @@ const [createdInfo,setCreatedInfo] = useState(null);
           </div>
           <button style={OB()} onClick={doLogout}>Salir</button>
         </div>
+        <ReminderDeviceCard key={user.id} menteeId={user.id} />
         {weeks.length>1&&(
           <div style={{marginBottom:12}}>
             <p style={{fontSize:12,color:"#aaa",margin:"0 0 6px"}}>Mis semanas:</p>
@@ -1334,10 +1340,12 @@ const [createdInfo,setCreatedInfo] = useState(null);
                 }
               </div>
             )}
-            <div style={{display:"flex",gap:6,marginBottom:"1rem"}}>
+            <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:"1rem"}}>
               <button style={TB(sTab==="resp")} onClick={()=>setSTab("resp")}>Respuestas</button>
               <button style={TB(sTab==="plan")} onClick={()=>{if(curW){setEWeek(JSON.parse(JSON.stringify(curW)));setEWi(mawi);}setSTab("plan");}}>Editar plan</button>
+              <button style={TB(sTab==="reminders")} onClick={()=>setSTab("reminders")}>Recordatorios</button>
             </div>
+            {sTab==="reminders"&&<ReminderSettingsPanel key={selM.id} mentee={selM}/>}
             {(selM.email||"").toLowerCase()===GRACIELA_EMAIL&&(
               <div style={{...C,background:"#fff8f6",border:"1px solid "+CORAL,marginBottom:"1rem"}}>
                 <p style={{margin:"0 0 6px",fontWeight:600,color:NAVY,fontSize:14}}>Sesión 17 · Entrenamiento guiado</p>

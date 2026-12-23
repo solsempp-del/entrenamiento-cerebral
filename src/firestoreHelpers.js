@@ -93,7 +93,8 @@ export async function saveResponseToDB(uid, weekIndex, dayIndex, exerciseIndex, 
       ...(currentResponses[dayIndex] || {}),
       [exerciseIndex]: {
         ...value,
-        at: new Date().toLocaleString("es-EC")
+        at: new Date().toLocaleString("es-EC"),
+        savedAt: new Date().toISOString()
       }
     }
   };
